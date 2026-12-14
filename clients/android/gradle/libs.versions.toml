@@ -2,11 +2,24 @@
 # Copyright The Robinauts Authors
 
 [versions]
-agp = "8.7.3"
-kotlin = "2.0.21"
+# The toolchain. These move only in a pull request of their own, and every
+# version here is at least ten days old on the day it is written
+# (../../DEPENDENCIES.md).
+agp = "8.13.2"
+kotlin = "2.3.21"
+
+# The SDK levels. `compileSdk` is the API the client compiles against;
+# `targetSdk` is the behaviour it asks the platform for. The client is
+# distributed internally, so `targetSdk` stays where it is.
+compileSdk = "36"
+targetSdk = "35"
+minSdk = "24"
+
+# The libraries. The Compose ones are pinned by the BOM, which is the one
+# place a version of them is written.
 androidxCoreKtx = "1.15.0"
 androidxActivityCompose = "1.9.3"
-composeBom = "2024.10.01"
+composeBom = "2026.06.01"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCoreKtx" }

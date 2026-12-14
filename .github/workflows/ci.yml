@@ -245,12 +245,12 @@ jobs:
           java-version: "17"
       # ubuntu-latest ships the Android command-line tools and sets
       # ANDROID_SDK_ROOT. Accept the licences and make sure the platform and
-      # build-tools this build compiles against (SDK 35) are installed.
+      # build-tools this build compiles against (SDK 36) are installed.
       - name: provision the Android SDK
         run: |
           yes | "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
           "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
-            "platforms;android-35" "build-tools;35.0.0" > /dev/null
+            "platforms;android-36" "build-tools;36.0.0" > /dev/null
       - run: scripts/check-android.sh
 
   extra-workers:
